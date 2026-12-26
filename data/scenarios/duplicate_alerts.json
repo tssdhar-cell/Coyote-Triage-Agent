@@ -1,0 +1,238 @@
+{
+  "scenario_id": "duplicate_alerts",
+  "title": "Several reports of one payment failure",
+  "description": "A noisy cluster: monitoring, support and engineering describe the same known provider problem.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-201",
+    "source": "monitoring",
+    "timestamp": "2026-12-26T10:24:00Z",
+    "reported_service": "payment",
+    "description": "ALERT payment timeout rate high (repeat 6).",
+    "reported_severity": "high",
+    "request_ids": [
+      "req-9002"
+    ],
+    "error_codes": [
+      "PSP_TIMEOUT"
+    ]
+  },
+  "related_reports": [
+    {
+      "report_id": "RPT-202",
+      "source": "monitoring",
+      "timestamp": "2026-12-26T10:14:00Z",
+      "reported_service": "payment",
+      "description": "ALERT payment timeout rate high (repeat 4).",
+      "reported_severity": "high",
+      "request_ids": [
+        "req-9002"
+      ],
+      "error_codes": [
+        "PSP_TIMEOUT"
+      ]
+    },
+    {
+      "report_id": "RPT-203",
+      "source": "customer_support",
+      "timestamp": "2026-12-26T10:16:00Z",
+      "reported_service": "booking",
+      "description": "Customers say checkout spins and then the booking fails.",
+      "reported_severity": null,
+      "request_ids": [],
+      "error_codes": []
+    },
+    {
+      "report_id": "RPT-204",
+      "source": "internal_engineering",
+      "timestamp": "2026-12-26T10:18:00Z",
+      "reported_service": "payment",
+      "description": "Checkout timeouts talking to the card provider.",
+      "reported_severity": null,
+      "request_ids": [
+        "req-9010"
+      ],
+      "error_codes": [
+        "PSP_TIMEOUT"
+      ]
+    },
+    {
+      "report_id": "RPT-205",
+      "source": "internal_engineering",
+      "timestamp": "2026-12-26T10:05:00Z",
+      "reported_service": "internal_reporting",
+      "description": "The weekly export has a misaligned column header.",
+      "reported_severity": "low",
+      "request_ids": [],
+      "error_codes": []
+    }
+  ],
+  "active_incidents": [
+    {
+      "evidence_id": "INC-501",
+      "incident_id": "INC-501",
+      "service": "payment",
+      "status": "investigating",
+      "opened_at": "2026-12-26T10:09:00Z",
+      "summary": "Card provider timeouts causing checkout failures",
+      "error_codes": [
+        "PSP_TIMEOUT"
+      ],
+      "owner": "payments-oncall"
+    }
+  ],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-DUP-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DUP-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DUP-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DUP-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 99.0,
+      "error_rate_percent": 3.1,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 900,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": "2026-12-26T10:09:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DUP-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 97.8,
+      "error_rate_percent": 9.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 6100,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": "2026-12-26T10:07:00Z",
+      "affected_segments": [
+        "all card payments"
+      ]
+    },
+    {
+      "evidence_id": "HEALTH-DUP-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DUP-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DUP-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [],
+  "logs": [
+    {
+      "evidence_id": "LOG-DUP-1",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:08:00Z",
+      "level": "ERROR",
+      "error_code": "PSP_TIMEOUT",
+      "message": "Upstream card provider did not respond within 5000 ms",
+      "request_id": "req-9002",
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-DUP-2",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:17:00Z",
+      "level": "ERROR",
+      "error_code": "PSP_TIMEOUT",
+      "message": "Upstream card provider did not respond within 5000 ms",
+      "request_id": "req-9010",
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "payment_authorization_test": {
+      "evidence_id": "TEST-DUP-AUTH",
+      "service": "payment",
+      "result": "failed",
+      "summary": "Authorization timed out waiting for the external card provider",
+      "steps": [
+        "Authorize a synthetic payment"
+      ],
+      "simulated": true,
+      "error_code": "PSP_TIMEOUT"
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

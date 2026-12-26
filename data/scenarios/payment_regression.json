@@ -1,0 +1,293 @@
+{
+  "scenario_id": "payment_regression",
+  "title": "Payment failures after a deployment",
+  "description": "International card payments fail shortly after a payment release. Rollback looks feasible.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-001",
+    "source": "customer_support",
+    "timestamp": "2026-12-26T10:05:00Z",
+    "reported_service": "payment",
+    "description": "Several international customers are unable to complete flight payments after the latest update.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [
+    {
+      "report_id": "RPT-002",
+      "source": "monitoring",
+      "timestamp": "2026-12-26T09:50:00Z",
+      "reported_service": "payment",
+      "description": "Payment API error rate above 15 percent.",
+      "reported_severity": "high",
+      "request_ids": [
+        "req-7001"
+      ],
+      "error_codes": [
+        "CURRENCY_CONVERSION_FAILED"
+      ]
+    },
+    {
+      "report_id": "RPT-003",
+      "source": "internal_engineering",
+      "timestamp": "2026-12-26T10:08:00Z",
+      "reported_service": "booking",
+      "description": "Bookings stuck in pending; payment calls return 502.",
+      "reported_severity": null,
+      "request_ids": [
+        "req-7014"
+      ],
+      "error_codes": [
+        "PAYMENT_DEPENDENCY_ERROR"
+      ]
+    }
+  ],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-PAY-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-PAY-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-PAY-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-PAY-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 99.1,
+      "error_rate_percent": 3.9,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 610,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": "2026-12-26T09:49:00Z",
+      "affected_segments": [
+        "international"
+      ]
+    },
+    {
+      "evidence_id": "HEALTH-PAY-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 96.1,
+      "error_rate_percent": 18.0,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 2400,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": "2026-12-26T09:47:00Z",
+      "affected_segments": [
+        "international"
+      ]
+    },
+    {
+      "evidence_id": "HEALTH-PAY-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-PAY-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-PAY-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [
+    {
+      "evidence_id": "DEP-PAY-1",
+      "service": "payment",
+      "version": "4.12.0",
+      "previous_version": "4.11.3",
+      "timestamp": "2026-12-26T09:42:00Z",
+      "changes": "Refactored currency conversion client",
+      "config_changes": [
+        "fx_provider_timeout_ms: 2000 -> 800"
+      ],
+      "database_migration": null,
+      "backward_compatible": true,
+      "previous_version_available": true,
+      "known_rollback_risks": [],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "passed (domestic checkout only; international not covered)"
+    },
+    {
+      "evidence_id": "DEP-PAY-2",
+      "service": "hotel_search",
+      "version": "2.8.1",
+      "previous_version": "2.8.0",
+      "timestamp": "2026-12-25T15:00:00Z",
+      "changes": "Updated hotel ranking weights",
+      "config_changes": [],
+      "database_migration": null,
+      "backward_compatible": true,
+      "previous_version_available": true,
+      "known_rollback_risks": [],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "passed"
+    }
+  ],
+  "logs": [
+    {
+      "evidence_id": "LOG-PAY-1",
+      "service": "payment",
+      "timestamp": "2026-12-26T09:48:00Z",
+      "level": "ERROR",
+      "error_code": "CURRENCY_CONVERSION_FAILED",
+      "message": "Currency converter returned null rate for non-INR card",
+      "request_id": "req-7001",
+      "customer_segment": "international"
+    },
+    {
+      "evidence_id": "LOG-PAY-2",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:02:00Z",
+      "level": "ERROR",
+      "error_code": "CURRENCY_CONVERSION_FAILED",
+      "message": "Currency converter returned null rate for non-INR card",
+      "request_id": "req-7014",
+      "customer_segment": "international"
+    },
+    {
+      "evidence_id": "LOG-PAY-3",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:11:00Z",
+      "level": "INFO",
+      "error_code": null,
+      "message": "Domestic authorization succeeded",
+      "request_id": "req-7020",
+      "customer_segment": "domestic"
+    },
+    {
+      "evidence_id": "LOG-PAY-4",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:03:00Z",
+      "level": "ERROR",
+      "error_code": "PAYMENT_DEPENDENCY_ERROR",
+      "message": "Booking not confirmed: payment service returned 502",
+      "request_id": "req-7014",
+      "customer_segment": "international"
+    }
+  ],
+  "diagnostics": {
+    "international_checkout_test": {
+      "evidence_id": "TEST-PAY-INTL",
+      "service": "payment",
+      "result": "failed",
+      "summary": "Checkout failed with CURRENCY_CONVERSION_FAILED",
+      "steps": [
+        "Use the synthetic international test customer",
+        "Add a flight to the basket and select a foreign-currency test card",
+        "Submit checkout and observe the payment authorization response"
+      ],
+      "simulated": true,
+      "error_code": "CURRENCY_CONVERSION_FAILED"
+    },
+    "domestic_checkout_test": {
+      "evidence_id": "TEST-PAY-DOM",
+      "service": "payment",
+      "result": "passed",
+      "summary": "Domestic checkout completed",
+      "steps": [
+        "Use the synthetic domestic test customer",
+        "Add a flight and select a domestic test card",
+        "Submit checkout"
+      ],
+      "simulated": true
+    },
+    "payment_authorization_test": {
+      "evidence_id": "TEST-PAY-AUTH",
+      "service": "payment",
+      "result": "failed",
+      "summary": "INR authorization passed; USD and EUR authorization failed",
+      "steps": [
+        "Authorize synthetic INR, USD and EUR payments"
+      ],
+      "simulated": true,
+      "error_code": "CURRENCY_CONVERSION_FAILED"
+    }
+  },
+  "post_rollback": {
+    "payment": {
+      "evidence_id": "TEST-PAY-POST",
+      "service": "payment",
+      "simulated": true,
+      "timestamp": "2026-12-26T10:45:00Z",
+      "error_rate_percent": 0.7,
+      "p95_latency_ms": 325,
+      "international_checkout_test": "passed",
+      "status": "recovering",
+      "note": "12 bookings remain pending and need manual reconciliation"
+    }
+  },
+  "unavailable_tools": []
+}

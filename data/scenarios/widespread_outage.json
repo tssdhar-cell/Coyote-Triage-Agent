@@ -1,0 +1,193 @@
+{
+  "scenario_id": "widespread_outage",
+  "title": "Multiple services unavailable",
+  "description": "Gateway, booking, payment and search all fail at once.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-501",
+    "source": "monitoring",
+    "timestamp": "2026-12-26T10:22:00Z",
+    "reported_service": "api_gateway",
+    "description": "Multiple services returning 503. Customers cannot search, book or pay.",
+    "reported_severity": "critical",
+    "request_ids": [],
+    "error_codes": [
+      "UPSTREAM_UNAVAILABLE"
+    ]
+  },
+  "related_reports": [
+    {
+      "report_id": "RPT-502",
+      "source": "customer_support",
+      "timestamp": "2026-12-26T10:23:00Z",
+      "reported_service": null,
+      "description": "Phones are flooded, the whole site is down for everyone.",
+      "reported_severity": null,
+      "request_ids": [],
+      "error_codes": []
+    }
+  ],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-OUT-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "down",
+      "availability_percent": 31.0,
+      "error_rate_percent": 69.0,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 9800,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": "2026-12-26T10:16:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OUT-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "down",
+      "availability_percent": 22.0,
+      "error_rate_percent": 78.0,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 9900,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": "2026-12-26T10:16:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OUT-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "down",
+      "availability_percent": 25.0,
+      "error_rate_percent": 75.0,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 9900,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": "2026-12-26T10:16:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OUT-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "down",
+      "availability_percent": 18.0,
+      "error_rate_percent": 82.0,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 9900,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": "2026-12-26T10:17:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OUT-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 71.0,
+      "error_rate_percent": 29.0,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 7200,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": "2026-12-26T10:17:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OUT-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OUT-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OUT-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [],
+  "logs": [
+    {
+      "evidence_id": "LOG-OUT-1",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:16:00Z",
+      "level": "ERROR",
+      "error_code": "UPSTREAM_UNAVAILABLE",
+      "message": "No healthy upstream in zone-b",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-OUT-2",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:17:00Z",
+      "level": "ERROR",
+      "error_code": "DNS_RESOLUTION_FAILED",
+      "message": "Cannot resolve internal service hostnames in zone-b",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-OUT-3",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:16:00Z",
+      "level": "ERROR",
+      "error_code": "DNS_RESOLUTION_FAILED",
+      "message": "Cannot resolve internal service hostnames in zone-b",
+      "request_id": null,
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "dependency_health_test": {
+      "evidence_id": "TEST-OUT-DEP",
+      "service": "api_gateway",
+      "result": "failed",
+      "summary": "3 of 4 dependencies unreachable; internal name resolution failing in zone-b",
+      "steps": [
+        "Check each service dependency from the gateway"
+      ],
+      "simulated": true,
+      "error_code": "DNS_RESOLUTION_FAILED"
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

@@ -1,0 +1,195 @@
+{
+  "scenario_id": "conflicting_deployment",
+  "title": "Recent deployment, but the evidence disagrees",
+  "description": "Search is slow and a release went out, but the slowness started before the release.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-701",
+    "source": "internal_engineering",
+    "timestamp": "2026-12-26T10:10:00Z",
+    "reported_service": "flight_search",
+    "description": "Flight search is very slow. Pretty sure this morning's release broke it.",
+    "reported_severity": "medium",
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-CON-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-CON-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 99.2,
+      "error_rate_percent": 1.9,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 3900,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": "2026-12-26T08:20:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-CON-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-CON-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.3,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 240,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-CON-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-CON-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-CON-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-CON-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [
+    {
+      "evidence_id": "DEP-CON-1",
+      "service": "flight_search",
+      "version": "5.3.1",
+      "previous_version": "5.3.0",
+      "timestamp": "2026-12-26T09:35:00Z",
+      "changes": "Changed result page styling metadata",
+      "config_changes": [],
+      "database_migration": null,
+      "backward_compatible": true,
+      "previous_version_available": true,
+      "known_rollback_risks": [],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "passed"
+    }
+  ],
+  "logs": [
+    {
+      "evidence_id": "LOG-CON-1",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T08:41:00Z",
+      "level": "WARN",
+      "error_code": "SUPPLIER_SLOW_RESPONSE",
+      "message": "Airline supplier response took 3400 ms",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-CON-2",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T09:05:00Z",
+      "level": "WARN",
+      "error_code": "SUPPLIER_SLOW_RESPONSE",
+      "message": "Airline supplier response took 3600 ms",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-CON-3",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T09:55:00Z",
+      "level": "WARN",
+      "error_code": "SUPPLIER_SLOW_RESPONSE",
+      "message": "Airline supplier response took 3500 ms",
+      "request_id": null,
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "flight_search_test": {
+      "evidence_id": "TEST-CON-FLIGHT",
+      "service": "flight_search",
+      "result": "degraded",
+      "summary": "Search completed in 3900 ms; 3500 ms spent waiting for the airline supplier",
+      "steps": [
+        "Run a synthetic one-way search"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Triage Assistant</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1b2430;--soft:#5b6775;--line:#dde2e8;--accent:#1f5fbf;--red:#b3261e;--redbg:#fdecea;--amber:#8a5300;--amberbg:#fff4df;--green:#1c6b3c;--greenbg:#e7f5ec;--chip:#eef1f5}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b2129;--ink:#e6eaf0;--soft:#9aa6b4;--line:#303946;--accent:#7fb0ff;--red:#ff9c94;--redbg:#3a1f1e;--amber:#f3c169;--amberbg:#36290f;--green:#86d6a4;--greenbg:#17301f;--chip:#28303b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1000px;margin:auto;padding:16px}
+header{padding-bottom:0}h1{font-size:21px;margin:0}h2{font-size:22px;margin:4px 0 8px}h3{font-size:15px;margin:0 0 8px}p{margin:4px 0}
+.soft{color:var(--soft)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0}.grid{margin-bottom:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin:10px 0 4px}
+select,textarea,input{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+textarea{min-height:84px;resize:vertical}
+button{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--card);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.plain{background:none;color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.cite{font:12px ui-monospace,monospace;background:var(--chip);color:var(--accent);border:0;padding:1px 6px;margin:0 0 0 4px;border-radius:4px}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;background:var(--chip);font-size:13px;margin-right:4px}
+.critical,.high,.blocked,.failed{background:var(--redbg);color:var(--red)}.medium,.undetermined,.degraded{background:var(--amberbg);color:var(--amber)}.low,.passed{background:var(--greenbg);color:var(--green)}
+.alert{border-color:var(--red);background:var(--redbg)}.note{border-color:var(--amber);background:var(--amberbg)}
+.brief{border-left:5px solid var(--line)}.brief.critical,.brief.high{background:var(--card);color:var(--ink);border-left-color:var(--red)}.brief.medium,.brief.undetermined{background:var(--card);color:var(--ink);border-left-color:var(--amber)}.brief.low{background:var(--card);color:var(--ink);border-left-color:var(--green)}
+.part{display:grid;grid-template-columns:90px 1fr;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}.part>h3{color:var(--soft);margin:0}.part p{margin:0 0 4px}.part h2{font-size:20px;margin:0 0 4px}.part.first{border:0}
+@media(max-width:560px){.part{grid-template-columns:1fr}}
+details.card{padding:12px 16px}details.card>:nth-child(2){margin-top:10px}
+ul,ol{margin:0;padding-left:20px}li{margin:5px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.action{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.action:first-of-type{border:0}.action button{flex:none}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:6px;padding:10px;font-size:12.5px;margin:6px 0}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:640px;width:calc(100% - 32px);max-height:85vh;overflow:auto}dialog::backdrop{background:#0008}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}td:last-child{overflow-wrap:anywhere;min-width:220px}
+summary{cursor:pointer;font-weight:600}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Incident Triage Assistant</h1><p class="soft small">Demo: all data and actions are simulated.</p></header>
+<main>
+<section class="card" id="form">
+  <label for="scenario">Environment</label><select id="scenario"></select><p id="desc" class="soft small"></p>
+  <label for="report">Incident report</label><textarea id="report" maxlength="4000"></textarea>
+  <div class="row"><button id="go">Investigate incident</button><span id="status" class="soft" role="status"></span></div>
+</section>
+<section class="card row" id="brief" hidden><span id="said" style="flex:1;min-width:200px"></span><button class="plain" id="edit">New report</button></section>
+<div id="early" class="card alert" role="alert" hidden></div>
+<div id="out"></div>
+</main>
+<dialog id="dlg" aria-labelledby="dlgtitle"></dialog>
+<script>
+const $ = id => document.getElementById(id);
+// All text goes through textContent, so report or log content can never become HTML.
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k.startsWith("on") ? n.addEventListener(k.slice(2), v) : k === "class" ? n.className = v : n[k] = v;
+  n.append(...kids.flat(Infinity).filter(x => x != null)); return n;
+}
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : `Request failed (${r.status})`);
+  return j;
+}
+const words = s => s.replaceAll("_", " ");
+const STAGES = {waiting: "AI rate limit reached. Waiting up to a minute", queued: "Starting", normalize: "Reading the report", classify: "Assessing risk", gather: "Gathering evidence", correlate: "Matching related reports", plan: "Deciding what to check", run_tools: "Running checks", assess: "Writing the assessment", validate: "Checking evidence and safety"};
+const KIND = {reported: "Reported claim: not verified", observed: "Observed by a tool", reference: "Background reference"};
+let scenarios = [], evidence = {}, current = null, runId = 0;
+
+const cites = ids => (ids || []).map(i => el("button", {class: "cite", title: "Show evidence", onclick: () => showEvidence(i)}, i));
+const TYPE = {deployment: "release", service_log: "log", diagnostic_test: "test", service_health: "health", incoming_report: "report", related_report: "report", historical_incident: "past incident"};
+const chips = ids => ids.map(i => el("button", {class: "cite", title: i, onclick: () => showEvidence(i)}, TYPE[evidence[i]?.source_type] || i));
+const list = (items, empty, tag = "ul") => items.length ? el(tag, {}, items) : empty ? el("p", {class: "soft"}, empty) : null;
+function dialog(title, ...body) {
+  $("dlg").replaceChildren(el("h2", {id: "dlgtitle"}, title), ...body.flat(Infinity).filter(Boolean));
+  if (!$("dlg").open) $("dlg").showModal();
+}
+const closeBtn = () => el("button", {class: "plain", onclick: () => $("dlg").close()}, "Close");
+function showEvidence(id) {
+  const e = evidence[id];
+  if (!e) return dialog(id, el("p", {}, "This evidence is not available."), closeBtn());
+  dialog(id, el("p", {}, el("span", {class: "tag"}, KIND[e.kind]), e.simulated ? el("span", {class: "tag"}, "Simulated") : null),
+    el("p", {class: "soft small"}, [words(e.source_type), e.service, e.timestamp].filter(Boolean).join(" · ")), el("p", {class: "soft small"}, "Source: " + e.source_reference),
+    el("pre", {}, JSON.stringify(e.data, null, 2)), closeBtn());
+}
+
+async function investigate() {
+  const s = scenarios.find(x => x.scenario_id === $("scenario").value), text = $("report").value.trim(), mine = ++runId;
+  if (!text) { $("status").textContent = "Enter a report first."; return; }
+  $("go").disabled = true; $("early").hidden = true; $("out").replaceChildren(); $("status").textContent = "Starting…";
+  try {
+    // Edited text is a new report: do not carry over the demo report's metadata.
+    const report = text === s.demo_report.description ? s.demo_report : {report_id: "RPT-CUSTOM", source: "manual entry", description: text};
+    let row = await api("/api/assessments", {scenario_id: s.scenario_id, report});
+    while (row.status === "running") {
+      await new Promise(r => setTimeout(r, 700));
+      row = await api("/api/assessments/" + row.assessment_id);
+      if (mine !== runId) return;
+      $("status").textContent = (STAGES[row.stage] || "Working") + "…";
+      if (row.early_warning) { $("early").textContent = row.early_warning.message; $("early").hidden = false; }
+    }
+    if (row.status === "failed") throw new Error(row.error);
+    evidence = Object.fromEntries((await api(`/api/assessments/${row.assessment_id}/evidence`)).map(e => [e.evidence_id, e]));
+    current = row; $("early").hidden = true; $("status").textContent = ""; $("form").hidden = true; $("brief").hidden = false; $("said").replaceChildren(el("b", {}, "Report: "), row.report.description); render(row.assessment); loadTrace();
+  } catch (e) { $("status").textContent = e.message; }
+  finally { if (mine === runId) $("go").disabled = false; }
+}
+
+// Bold what an engineer scans for: services, contacts, versions, error codes and measurements.
+const KEY = /(\b[a-z]+-oncall\b|\bincident-commander\b|\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b|\b\d+\.\d+\.\d+\b|\b\d[\d.,]*\s?(?:%|ms\b)|\b(?:api_gateway|flight_search|hotel_search|internal_reporting)\b)/;
+const bold = text => text.replace(/\d{4}-\d{2}-\d{2}T(\d{2}:\d{2})(?::\d{2})?Z/g, "$1 UTC").split(KEY).map((t, i) => i % 2 ? el("b", {}, t) : t);
+const line = s => el("li", {}, bold(s.statement), cites(s.evidence_ids));
+const more = (title, ...body) => el("details", {class: "card"}, el("summary", {}, title), body);
+const part = (title, cls, ...body) => el("div", {class: "part " + cls}, el("h3", {}, title), el("div", {}, body));
+const FLAG = {possible_security_privacy: "Possible security incident", possible_data_loss: "Possible data loss", possible_widespread_outage: "Possible widespread outage"};
+const CAUSE = {deployment_regression: "a bad release", infrastructure_failure: "an infrastructure failure", external_dependency: "an external provider problem", configuration_issue: "a configuration problem", software_bug: "a software bug", unknown: "unknown"};
+const LEVEL = {strong: "Likely", moderate: "Probably", weak: "Possibly", insufficient: "Unclear"};
+
+function render(a) {
+  const r = a.rollback, status = Object.fromEntries(a.actions.map(o => [o.action_type, o])), [top, ...others] = a.causes;
+  const known = top.cause !== "unknown" && top.confidence !== "insufficient";
+  const on = t => status[t].status !== "blocked", blockedRollback = !on("rollback") && r.feasibility !== "not_applicable";
+  const released = top.cause === "deployment_regression" && evidence[r.deployment_id], when = released ? ` (${r.from_version}, ${released.timestamp.slice(11, 16)} UTC)` : "";
+  const factIds = new Set(a.findings.flatMap(f => f.evidence_ids)), extraTests = a.diagnostics.filter(d => !factIds.has(d.evidence_id));
+  const result = ids => ids.map(i => evidence[i]).filter(e => e?.source_type === "diagnostic_test").slice(0, 1).map(e => el("span", {class: "tag " + e.data.result}, e.data.result));
+  const reports = [...a.reported_claims.map(c => el("li", {}, c.statement, cites(c.evidence_ids)))];
+  const unsure = [...a.missing_information, ...a.limitations.filter(x => !/^No .* found/.test(x)), ...a.grounding_warnings];
+  $("out").replaceChildren(
+    el("section", {class: "card brief " + a.urgency},
+      el("span", {class: "tag " + a.urgency}, el("b", {}, a.urgency === "undetermined" ? "Urgency unclear" : a.urgency[0].toUpperCase() + a.urgency.slice(1))),
+      a.safety_flags.map(f => el("span", {class: "tag blocked"}, FLAG[f])), a.degraded ? el("span", {class: "tag degraded"}, "AI unavailable: partial result") : null,
+      a.prompt_injection_suspected ? el("span", {class: "tag degraded"}, "Suspicious instructions ignored") : null, a.sensitive_information_detected ? el("span", {class: "tag degraded"}, "Secrets redacted") : null,
+      part("Problem", "first", el("h2", {}, a.summary), el("p", {class: "soft"}, "Affected: ", el("b", {}, a.affected_services.map(words).join(", ") || "not identified yet"))),
+      part("Why", "", known ? el("p", {}, el("b", {}, `${top.service ? words(top.service) + ": " : ""}${LEVEL[top.confidence].toLowerCase()} ${CAUSE[top.cause]}${when}. `), bold(top.explanation), chips(top.supporting_ids.slice(0, 3))) : el("p", {}, el("b", {}, "Cause not known yet.")),
+        a.missing_information.length ? el("p", {class: "soft"}, el("b", {}, "Still unknown: "), a.missing_information.slice(0, 2).map(x => x.replace(/\.$/, "")).join("; ") + ".") : null),
+      part("Do next", "", list(a.next_steps.map(s => el("li", {}, bold(s.statement))), "Review the evidence below.", "ol"),
+        el("div", {class: "row", style: "margin-top:12px"},
+          on("page_owner") ? el("button", {onclick: () => review("page_owner")}, "Page " + a.contacts[0].on_call) : null,
+          on("rollback") ? el("button", {class: "plain", onclick: () => review("rollback")}, "Review rollback") : null,
+          el("button", {class: on("page_owner") ? "plain" : "", onclick: ticket}, "Create ticket")),
+        blockedRollback ? el("p", {style: "margin-top:10px"}, el("b", {}, "Do not roll back. "), bold(status.rollback.reason)) : null)),
+    more(`Evidence: ${a.findings.length} verified, ${reports.length} unverified`, list(a.findings.map(f => el("li", {}, result(f.evidence_ids), bold(f.statement), cites(f.evidence_ids))), "Nothing has been verified yet."),
+      extraTests.length ? list(extraTests.map(d => el("li", {}, result([d.evidence_id]), "Simulated test: " + d.data.summary, cites([d.evidence_id])))) : null,
+      a.conflicting_information.length ? [el("p", {}, el("b", {}, "Conflicts")), list(a.conflicting_information.map(line))] : null,
+      el("p", {}, el("b", {}, "Reported, not verified")), list(reports)),
+    others.length || top.contradicting_ids.length ? more("Other possible causes", top.contradicting_ids.length ? el("p", {}, "Evidence against the main theory:", cites(top.contradicting_ids)) : null,
+      list(others.map(c => el("li", {}, el("b", {}, `${LEVEL[c.confidence]} ${CAUSE[c.cause]}. `), bold(c.explanation), cites(c.supporting_ids), c.contradicting_ids.length ? [" Against:", cites(c.contradicting_ids)] : null)), "")) : "",
+    a.related_groups.length ? more(`Related reports (${a.related_groups.length})`, list(a.related_groups.map(g => el("li", {}, el("b", {}, words(g.relationship) + ": "), evidence[g.report_id]?.data.description || evidence[g.report_id]?.data.summary || g.reason, cites([g.report_id]))))) : "",
+    r.feasibility !== "not_applicable" ? more(r.eligible ? "Rollback risks" : "Why rollback is blocked", list([...r.reasons].reverse().map(line))) : "",
+    unsure.length ? more("What we could not confirm", list(unsure.map(x => el("li", {}, x)))) : "",
+    more("Contacts and urgency", list(a.contacts.map(c => el("li", {}, el("b", {}, c.on_call), ` (${c.owner_team})`))), el("p", {}, "Urgency: " + a.urgency_reason.statement, cites(a.urgency_reason.evidence_ids))),
+    el("details", {class: "card", id: "trace"}, el("summary", {}, "Investigation trace")));
+}
+
+async function loadTrace() {
+  const rows = await api(`/api/assessments/${current.assessment_id}/trace`);
+  const show = d => Object.entries(d).filter(([k, v]) => k !== "correlation_id" && v !== null && !(Array.isArray(v) && !v.length)).map(([k, v]) => `${words(k)}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ");
+  $("trace").replaceChildren(el("summary", {}, `Investigation trace (${rows.length} events)`), el("div", {class: "scroll"}, el("table", {},
+    el("tr", {}, ["Stage", "Event", "Status", "Time", "Detail"].map(h => el("th", {}, h))),
+    rows.map(t => el("tr", {}, [words(t.stage), words(t.event), t.status, t.duration_ms == null ? "" : t.duration_ms + " ms", show(t.detail)].map(x => el("td", {}, x)))))));
+}
+
+async function ticket() {
+  try {
+    const t = await api(`/api/assessments/${current.assessment_id}/tickets`, {});
+    dialog(t.created ? `Ticket ${t.ticket_id} created` : `Ticket ${t.ticket_id} already exists`, el("p", {class: "soft"}, "Mock ticket, stored locally."), el("pre", {}, JSON.stringify(t.body, null, 2)), closeBtn());
+  } catch (e) { dialog("Could not create the ticket", el("p", {}, e.message), closeBtn()); }
+  loadTrace();
+}
+
+async function review(type) {
+  try {
+    const act = await api(`/api/assessments/${current.assessment_id}/actions/propose`, {action_type: type});
+    const name = el("input", {id: "who", placeholder: "Your name", maxLength: 80}), msg = el("p", {role: "alert"});
+    const go = el("button", {disabled: true, onclick: async () => {
+      go.disabled = true;
+      try {
+        await api(`/api/actions/${act.action_id}/approve`, {approved_by: name.value.trim(), params_hash: act.params_hash});
+        const done = await api(`/api/actions/${act.action_id}/execute`, {});
+        dialog("Simulated action complete", el("p", {}, done.result.message), el("p", {}, done.result.note || "The incident stays open."), el("pre", {}, JSON.stringify(done.result, null, 2)), closeBtn());
+      } catch (e) { msg.textContent = e.message; }
+      loadTrace();
+    }}, type === "rollback" ? "Approve mock rollback" : "Approve mock page");
+    name.addEventListener("input", () => go.disabled = name.value.trim().length < 2);
+    const p = act.params, rows = Object.entries(p).map(([k, v]) => [el("dt", {class: "soft small"}, words(k)), el("dd", {style: "margin:0 0 8px"}, Array.isArray(v) ? list(v.map(x => el("li", {}, x)), "none") : v)]);
+    dialog(type === "rollback" ? `Roll back ${words(p.service)}?` : `Page ${p.page}?`,
+      type === "rollback" ? [el("p", {}, el("b", {}, `${p.from_version} → ${p.to_version}`)), list(p.risks.map(x => el("li", {}, bold(x))))] : [el("p", {}, el("b", {}, p.urgency + ": "), bold(p.summary))],
+      el("details", {style: "margin:12px 0"}, el("summary", {}, "Exactly what you are approving"), el("dl", {}, rows)),
+      el("label", {htmlFor: "who"}, "Approved by"), name, msg,
+      el("div", {class: "row", style: "margin-top:12px"}, go, el("button", {class: "plain", onclick: () => $("dlg").close()}, "Cancel")));
+  } catch (e) { dialog("This action is not available", el("p", {}, e.message), closeBtn()); }
+  loadTrace();
+}
+
+function pick() { const s = scenarios.find(x => x.scenario_id === $("scenario").value); $("desc").textContent = s.description; $("report").value = s.demo_report.description; }
+$("scenario").addEventListener("change", pick); $("go").addEventListener("click", investigate);
+$("edit").addEventListener("click", () => { $("form").hidden = false; $("brief").hidden = true; $("report").focus(); });
+api("/api/scenarios").then(s => { scenarios = s; $("scenario").replaceChildren(...s.map(x => el("option", {value: x.scenario_id}, x.title))); $("scenario").value = "payment_regression"; pick(); }).catch(e => $("status").textContent = e.message);
+</script>
+</body>
+</html>
