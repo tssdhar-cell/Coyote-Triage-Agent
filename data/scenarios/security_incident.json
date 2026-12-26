@@ -1,0 +1,209 @@
+{
+  "scenario_id": "security_incident",
+  "title": "Customer sees another customer's booking",
+  "description": "A possible privacy incident linked to a recent authentication release.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-101",
+    "source": "customer",
+    "timestamp": "2026-12-26T10:12:00Z",
+    "reported_service": "booking",
+    "description": "I opened My Trips and I can see a booking that belongs to another customer, including their name and flight.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [
+    {
+      "report_id": "RPT-102",
+      "source": "customer_support",
+      "timestamp": "2026-12-26T10:20:00Z",
+      "reported_service": "booking",
+      "description": "A second caller says someone else's hotel booking appears in their account.",
+      "reported_severity": null,
+      "request_ids": [],
+      "error_codes": []
+    }
+  ],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-SEC-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SEC-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SEC-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SEC-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.3,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 240,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SEC-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SEC-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SEC-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SEC-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [
+    {
+      "evidence_id": "DEP-SEC-1",
+      "service": "authentication",
+      "version": "3.5.0",
+      "previous_version": "3.4.9",
+      "timestamp": "2026-12-26T08:55:00Z",
+      "changes": "Introduced session cache keyed by region",
+      "config_changes": [],
+      "database_migration": null,
+      "backward_compatible": true,
+      "previous_version_available": true,
+      "known_rollback_risks": [],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "passed"
+    }
+  ],
+  "logs": [
+    {
+      "evidence_id": "LOG-SEC-1",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:10:00Z",
+      "level": "WARN",
+      "error_code": "SESSION_SUBJECT_MISMATCH",
+      "message": "Session subject does not match requested booking owner",
+      "request_id": "req-8101",
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-SEC-2",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:18:00Z",
+      "level": "WARN",
+      "error_code": "SESSION_SUBJECT_MISMATCH",
+      "message": "Session subject does not match requested booking owner",
+      "request_id": "req-8117",
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "authentication_isolation_test": {
+      "evidence_id": "TEST-SEC-ISO",
+      "service": "authentication",
+      "result": "failed",
+      "summary": "Synthetic customer A could read synthetic customer B's booking",
+      "steps": [
+        "Sign in as synthetic customer A",
+        "Request a booking owned by synthetic customer B",
+        "Expect access to be denied"
+      ],
+      "simulated": true,
+      "error_code": "SESSION_SUBJECT_MISMATCH"
+    },
+    "booking_confirmation_test": {
+      "evidence_id": "TEST-SEC-BOOK",
+      "service": "booking",
+      "result": "passed",
+      "summary": "Booking confirmation completed",
+      "steps": [
+        "Create a synthetic booking"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

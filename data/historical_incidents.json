@@ -1,0 +1,103 @@
+{
+  "incidents": [
+    {
+      "evidence_id": "HIST-031",
+      "title": "International payments failed after release",
+      "services": [
+        "payment"
+      ],
+      "symptoms": "International checkout errors, currency conversion failures after deployment",
+      "impact": "8% of checkouts for 40 minutes",
+      "confirmed_root_cause": "Currency client dropped fallback rates",
+      "investigation_steps": [
+        "Compared domestic and international checkout",
+        "Reviewed release"
+      ],
+      "resolution": "Rolled back the release and reconciled pending bookings",
+      "lessons": "Cover international checkout in post-deploy checks"
+    },
+    {
+      "evidence_id": "HIST-024",
+      "title": "Card provider timeouts",
+      "services": [
+        "payment",
+        "booking"
+      ],
+      "symptoms": "Payment timeout alerts, checkout spinning, PSP_TIMEOUT",
+      "impact": "Checkout slow for 25 minutes",
+      "confirmed_root_cause": "External card provider degradation",
+      "investigation_steps": [
+        "Checked provider status",
+        "Grouped repeated alerts"
+      ],
+      "resolution": "Waited for provider recovery and switched traffic",
+      "lessons": "Group repeated alerts under one incident"
+    },
+    {
+      "evidence_id": "HIST-018",
+      "title": "Customer data visible across accounts",
+      "services": [
+        "authentication",
+        "booking"
+      ],
+      "symptoms": "Customers saw another customer's booking",
+      "impact": "11 accounts affected",
+      "confirmed_root_cause": "Shared cache key omitted the customer identifier",
+      "investigation_steps": [
+        "Ran isolation test",
+        "Preserved access logs"
+      ],
+      "resolution": "Security team disabled the cache and notified affected customers",
+      "lessons": "Page security before confirming scope"
+    },
+    {
+      "evidence_id": "HIST-012",
+      "title": "Internal name resolution outage",
+      "services": [
+        "api_gateway",
+        "booking",
+        "flight_search",
+        "hotel_search"
+      ],
+      "symptoms": "Multiple services unavailable, 503, DNS resolution failures",
+      "impact": "Site unavailable for 18 minutes",
+      "confirmed_root_cause": "Faulty resolver configuration in one zone",
+      "investigation_steps": [
+        "Checked zone-level health"
+      ],
+      "resolution": "Infrastructure team shifted traffic to a healthy zone",
+      "lessons": "Look for a shared dependency first"
+    },
+    {
+      "evidence_id": "HIST-009",
+      "title": "Slow flight search from airline supplier",
+      "services": [
+        "flight_search"
+      ],
+      "symptoms": "Slow flight search, supplier latency",
+      "impact": "Search 8x slower for 2 hours",
+      "confirmed_root_cause": "Airline supplier latency",
+      "investigation_steps": [
+        "Split internal and supplier time"
+      ],
+      "resolution": "Temporarily reduced supplier timeout",
+      "lessons": "A nearby release was wrongly blamed at first"
+    },
+    {
+      "evidence_id": "HIST-005",
+      "title": "Cleanup job deleted live bookings",
+      "services": [
+        "booking"
+      ],
+      "symptoms": "Missing booking records after cleanup job",
+      "impact": "63 bookings restored from backup",
+      "confirmed_root_cause": "Cleanup filter ignored confirmed status",
+      "investigation_steps": [
+        "Stopped writes",
+        "Compared backup counts"
+      ],
+      "resolution": "Data team restored records from backup",
+      "lessons": "Never re-run cleanup during investigation"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "scenario_id": "data_loss",
+  "title": "Booking records missing",
+  "description": "Confirmed bookings cannot be found after a cleanup job ran.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-601",
+    "source": "customer_support",
+    "timestamp": "2026-12-26T09:58:00Z",
+    "reported_service": "booking",
+    "description": "Three customers have confirmation emails but their booking records are missing from the system.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-LOSS-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-LOSS-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-LOSS-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-LOSS-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.3,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 240,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-LOSS-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-LOSS-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-LOSS-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-LOSS-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [
+    {
+      "evidence_id": "DEP-LOSS-1",
+      "service": "booking",
+      "version": "7.2.0",
+      "previous_version": "7.1.8",
+      "timestamp": "2026-12-26T01:30:00Z",
+      "changes": "Added nightly cleanup job for expired holds",
+      "config_changes": [
+        "cleanup_enabled: false -> true"
+      ],
+      "database_migration": "Adds index on hold_expiry (additive)",
+      "backward_compatible": true,
+      "previous_version_available": true,
+      "known_rollback_risks": [],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "passed"
+    }
+  ],
+  "logs": [
+    {
+      "evidence_id": "LOG-LOSS-1",
+      "service": "booking",
+      "timestamp": "2026-12-26T09:00:00Z",
+      "level": "WARN",
+      "error_code": "RECORD_COUNT_MISMATCH",
+      "message": "Cleanup job removed 214 rows; expected about 40 expired holds",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-LOSS-2",
+      "service": "booking",
+      "timestamp": "2026-12-26T09:40:00Z",
+      "level": "ERROR",
+      "error_code": "BOOKING_NOT_FOUND",
+      "message": "Confirmed booking reference has no matching record",
+      "request_id": "req-6603",
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "booking_confirmation_test": {
+      "evidence_id": "TEST-LOSS-BOOK",
+      "service": "booking",
+      "result": "passed",
+      "summary": "A new synthetic booking was created and read back",
+      "steps": [
+        "Create a synthetic booking and read it back"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

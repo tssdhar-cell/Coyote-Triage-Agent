@@ -1,0 +1,43 @@
+{
+  "scenario_id": "tools_unavailable",
+  "title": "Monitoring tools are down",
+  "description": "Health and log sources are unavailable, so only a partial assessment is possible.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-901",
+    "source": "customer_support",
+    "timestamp": "2026-12-26T10:15:00Z",
+    "reported_service": "hotel_search",
+    "description": "Two customers say hotel search returns no results for Goa.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [],
+  "deployments": [
+    {
+      "evidence_id": "DEP-UNA-1",
+      "service": "hotel_search",
+      "version": "2.9.0",
+      "previous_version": "2.8.1",
+      "timestamp": "2026-12-25T11:00:00Z",
+      "changes": "Added new hotel supplier",
+      "config_changes": [],
+      "database_migration": null,
+      "backward_compatible": true,
+      "previous_version_available": true,
+      "known_rollback_risks": [],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "passed"
+    }
+  ],
+  "logs": [],
+  "diagnostics": {},
+  "post_rollback": {},
+  "unavailable_tools": [
+    "get_service_health",
+    "get_service_logs"
+  ]
+}

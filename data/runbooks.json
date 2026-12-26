@@ -1,0 +1,218 @@
+{
+  "runbooks": [
+    {
+      "evidence_id": "RUN-PAYMENT",
+      "title": "Payment failures",
+      "applies_to": [
+        "functional_bug",
+        "availability"
+      ],
+      "services": [
+        "payment"
+      ],
+      "investigation_steps": [
+        "Compare domestic and international checkout tests",
+        "Check error codes in payment logs",
+        "Check for a release in the last 24 hours",
+        "Check for card provider timeouts"
+      ],
+      "escalation": "Page payments-oncall if error rate exceeds 5%",
+      "prerequisites": [
+        "Access to payment health data"
+      ],
+      "safety_restrictions": [
+        "Never test with real card data"
+      ],
+      "recovery_verification": [
+        "Error rate back near baseline",
+        "Both checkout tests pass",
+        "Pending bookings reconciled"
+      ]
+    },
+    {
+      "evidence_id": "RUN-BOOKING",
+      "title": "Booking failures",
+      "applies_to": [
+        "functional_bug",
+        "availability"
+      ],
+      "services": [
+        "booking"
+      ],
+      "investigation_steps": [
+        "Run the booking confirmation test",
+        "Check payment and authentication dependencies",
+        "Review booking error codes"
+      ],
+      "escalation": "Page booking-oncall if confirmations fail",
+      "prerequisites": [],
+      "safety_restrictions": [
+        "Do not edit booking records by hand"
+      ],
+      "recovery_verification": [
+        "Booking confirmation test passes"
+      ]
+    },
+    {
+      "evidence_id": "RUN-REGRESSION",
+      "title": "Deployment regression",
+      "applies_to": [
+        "functional_bug",
+        "performance"
+      ],
+      "services": [],
+      "investigation_steps": [
+        "Compare the start of the problem with the deployment time",
+        "Reproduce with a predefined diagnostic test",
+        "Look for evidence that contradicts the deployment theory"
+      ],
+      "escalation": "Contact the team that owns the release",
+      "prerequisites": [],
+      "safety_restrictions": [
+        "Timing alone does not prove the release is the cause"
+      ],
+      "recovery_verification": [
+        "The failing diagnostic test passes again"
+      ]
+    },
+    {
+      "evidence_id": "RUN-SECURITY",
+      "title": "Security and privacy incidents",
+      "applies_to": [
+        "security_privacy"
+      ],
+      "services": [],
+      "investigation_steps": [
+        "Run the authentication isolation test using synthetic customers only",
+        "Preserve sanitized logs",
+        "Record affected request IDs"
+      ],
+      "escalation": "Page security-oncall immediately; do not wait for confirmation",
+      "prerequisites": [],
+      "safety_restrictions": [
+        "Do not downgrade or close without Security Team approval",
+        "Do not run invasive tests",
+        "Do not contact customers directly"
+      ],
+      "recovery_verification": [
+        "Isolation test passes",
+        "Security Team confirms the scope"
+      ]
+    },
+    {
+      "evidence_id": "RUN-OUTAGE",
+      "title": "Widespread outage",
+      "applies_to": [
+        "availability"
+      ],
+      "services": [
+        "api_gateway"
+      ],
+      "investigation_steps": [
+        "Look for a dependency shared by all failing services",
+        "Check for zone-level failures",
+        "Run the dependency health test"
+      ],
+      "escalation": "Page platform-oncall and start an incident call",
+      "prerequisites": [],
+      "safety_restrictions": [
+        "Do not restart several services at once"
+      ],
+      "recovery_verification": [
+        "All critical services healthy for 15 minutes"
+      ]
+    },
+    {
+      "evidence_id": "RUN-DATALOSS",
+      "title": "Potential data loss",
+      "applies_to": [
+        "data_integrity"
+      ],
+      "services": [],
+      "investigation_steps": [
+        "Establish when records were last seen",
+        "Compare record counts before and after recent jobs",
+        "Ask the owning team to confirm backup status"
+      ],
+      "escalation": "Page the owning team immediately",
+      "prerequisites": [],
+      "safety_restrictions": [
+        "Do not roll back, re-run jobs or delete anything until backups are confirmed",
+        "Ask the owner to pause cleanup jobs"
+      ],
+      "recovery_verification": [
+        "Record counts reconciled against backup"
+      ]
+    },
+    {
+      "evidence_id": "RUN-DUPLICATE",
+      "title": "Duplicate alerts",
+      "applies_to": [
+        "availability",
+        "functional_bug"
+      ],
+      "services": [],
+      "investigation_steps": [
+        "Match request IDs, error codes and time window",
+        "Link reports to the active incident",
+        "Keep every original report"
+      ],
+      "escalation": "Notify the owner of the active incident",
+      "prerequisites": [],
+      "safety_restrictions": [
+        "Never close a report that adds a security, data-loss or wider-impact concern"
+      ],
+      "recovery_verification": [
+        "Repeat alerts stop"
+      ]
+    },
+    {
+      "evidence_id": "RUN-PERFORMANCE",
+      "title": "Performance degradation",
+      "applies_to": [
+        "performance"
+      ],
+      "services": [
+        "flight_search",
+        "hotel_search"
+      ],
+      "investigation_steps": [
+        "Separate internal time from supplier time",
+        "Check when latency first increased"
+      ],
+      "escalation": "Contact the owning team if p95 latency exceeds 5x baseline",
+      "prerequisites": [],
+      "safety_restrictions": [],
+      "recovery_verification": [
+        "p95 latency back near baseline"
+      ]
+    },
+    {
+      "evidence_id": "RUN-ROLLBACK",
+      "title": "Safe rollback",
+      "applies_to": [
+        "deployment"
+      ],
+      "services": [],
+      "investigation_steps": [
+        "Confirm the previous version is available",
+        "Check for database migrations and compatibility",
+        "Get explicit human approval",
+        "Shift 10% of traffic to the previous version, then 100%"
+      ],
+      "escalation": "Owner of the service must be present",
+      "prerequisites": [
+        "Previous version available",
+        "No incompatible migration"
+      ],
+      "safety_restrictions": [
+        "Do not roll back across a destructive migration"
+      ],
+      "recovery_verification": [
+        "Re-run the failing diagnostic test",
+        "Compare error rate with baseline",
+        "Reconcile affected records"
+      ]
+    }
+  ]
+}

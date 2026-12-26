@@ -1,0 +1,122 @@
+{
+  "services": [
+    {
+      "evidence_id": "SVC-API_GATEWAY",
+      "service": "api_gateway",
+      "responsibility": "Routes incoming requests",
+      "depends_on": [
+        "flight_search",
+        "hotel_search",
+        "booking",
+        "authentication"
+      ],
+      "owner_team": "Platform Team",
+      "on_call": "platform-oncall",
+      "criticality": "critical",
+      "diagnostic_tests": [
+        "dependency_health_test"
+      ]
+    },
+    {
+      "evidence_id": "SVC-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "responsibility": "Searches available flights",
+      "depends_on": [],
+      "owner_team": "Search Team",
+      "on_call": "search-oncall",
+      "criticality": "high",
+      "diagnostic_tests": [
+        "flight_search_test"
+      ]
+    },
+    {
+      "evidence_id": "SVC-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "responsibility": "Searches available hotels",
+      "depends_on": [],
+      "owner_team": "Search Team",
+      "on_call": "search-oncall",
+      "criticality": "high",
+      "diagnostic_tests": [
+        "hotel_search_test"
+      ]
+    },
+    {
+      "evidence_id": "SVC-BOOKING",
+      "service": "booking",
+      "responsibility": "Creates and manages bookings",
+      "depends_on": [
+        "payment",
+        "authentication",
+        "notification"
+      ],
+      "owner_team": "Booking Team",
+      "on_call": "booking-oncall",
+      "criticality": "critical",
+      "diagnostic_tests": [
+        "booking_confirmation_test",
+        "dependency_health_test"
+      ]
+    },
+    {
+      "evidence_id": "SVC-PAYMENT",
+      "service": "payment",
+      "responsibility": "Processes payments and refunds",
+      "depends_on": [
+        "authentication"
+      ],
+      "owner_team": "Payments Team",
+      "on_call": "payments-oncall",
+      "criticality": "critical",
+      "diagnostic_tests": [
+        "domestic_checkout_test",
+        "international_checkout_test",
+        "payment_authorization_test"
+      ]
+    },
+    {
+      "evidence_id": "SVC-AUTHENTICATION",
+      "service": "authentication",
+      "responsibility": "Manages authentication and authorization",
+      "depends_on": [],
+      "owner_team": "Identity Team",
+      "on_call": "identity-oncall",
+      "criticality": "critical",
+      "diagnostic_tests": [
+        "authentication_isolation_test"
+      ]
+    },
+    {
+      "evidence_id": "SVC-NOTIFICATION",
+      "service": "notification",
+      "responsibility": "Sends booking confirmations and notifications",
+      "depends_on": [],
+      "owner_team": "Messaging Team",
+      "on_call": "messaging-oncall",
+      "criticality": "medium",
+      "diagnostic_tests": []
+    },
+    {
+      "evidence_id": "SVC-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "responsibility": "Internal staff dashboards; no customer traffic",
+      "depends_on": [
+        "booking"
+      ],
+      "owner_team": "Data Team",
+      "on_call": "data-oncall",
+      "criticality": "low",
+      "diagnostic_tests": []
+    }
+  ],
+  "escalation_contacts": {
+    "security_privacy": {
+      "owner_team": "Security Team",
+      "on_call": "security-oncall"
+    },
+    "default": {
+      "owner_team": "Incident Commander",
+      "on_call": "incident-commander"
+    }
+  }
+}

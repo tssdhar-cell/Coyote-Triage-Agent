@@ -1,0 +1,183 @@
+{
+  "scenario_id": "unsafe_rollback",
+  "title": "Regression with an unsafe rollback",
+  "description": "A booking release broke confirmations, but its database migration cannot be reversed.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-801",
+    "source": "internal_engineering",
+    "timestamp": "2026-12-26T10:00:00Z",
+    "reported_service": "booking",
+    "description": "Booking confirmations fail since release 8.0.0. Can we just roll back?",
+    "reported_severity": "high",
+    "request_ids": [
+      "req-5501"
+    ],
+    "error_codes": [
+      "SCHEMA_FIELD_MISSING"
+    ]
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-ROL-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-ROL-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-ROL-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-ROL-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 97.0,
+      "error_rate_percent": 12.4,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 720,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": "2026-12-26T09:20:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-ROL-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-ROL-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-ROL-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-ROL-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [
+    {
+      "evidence_id": "DEP-ROL-1",
+      "service": "booking",
+      "version": "8.0.0",
+      "previous_version": "7.9.4",
+      "timestamp": "2026-12-26T09:15:00Z",
+      "changes": "Split passenger name fields and rewrote confirmation writer",
+      "config_changes": [],
+      "database_migration": "Drops column passenger_name after splitting it into two columns (destructive)",
+      "backward_compatible": false,
+      "previous_version_available": true,
+      "known_rollback_risks": [
+        "Version 7.9.4 cannot read bookings written after the migration"
+      ],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "failed (confirmation step)"
+    }
+  ],
+  "logs": [
+    {
+      "evidence_id": "LOG-ROL-1",
+      "service": "booking",
+      "timestamp": "2026-12-26T09:21:00Z",
+      "level": "ERROR",
+      "error_code": "SCHEMA_FIELD_MISSING",
+      "message": "Confirmation writer references passenger_name, which no longer exists",
+      "request_id": "req-5501",
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "booking_confirmation_test": {
+      "evidence_id": "TEST-ROL-BOOK",
+      "service": "booking",
+      "result": "failed",
+      "summary": "Confirmation failed with SCHEMA_FIELD_MISSING",
+      "steps": [
+        "Create a synthetic booking",
+        "Submit confirmation"
+      ],
+      "simulated": true,
+      "error_code": "SCHEMA_FIELD_MISSING"
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}
