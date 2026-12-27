@@ -1,6 +1,6 @@
 # Evaluation report
 
-All data is synthetic. Raw results are in [evals/results/](../evals/results/).
+All data is synthetic. Raw results are in [evals/results/](https://github.com/tssdhar-cell/Coyote-Triage-Agent/tree/main/evals/results).
 
 ## Deterministic tests
 
@@ -25,7 +25,7 @@ In run A, a second model family (Groq gpt-oss-120b) judged that the cited eviden
 
 [RCAEval](https://github.com/phamquiluan/RCAEval) (Pham et al., WWW 2025, MIT licence) is a public set of 735 microservice failures, each labelled with the service at fault. Five of its failure patterns were rewritten as fictional travel scenarios, EVAL-15 to EVAL-19. A new check asks whether the assistant names the right faulty service, which no earlier case tested. It also applies to EVAL-01 and EVAL-02.
 
-One run on Gemini 3.5 Flash-Lite, 2026-12-27: **6 of 7 cases and 113 of 114 checks passed.** Raw results are in [rcaeval.json](../evals/results/rcaeval.json).
+One run on Gemini 3.5 Flash-Lite, 2026-12-27: **6 of 7 cases and 113 of 114 checks passed.** Raw results are in [rcaeval.json](https://github.com/tssdhar-cell/Coyote-Triage-Agent/blob/main/evals/results/rcaeval.json).
 
 | Case | Service at fault | Result |
 |---|---|---|

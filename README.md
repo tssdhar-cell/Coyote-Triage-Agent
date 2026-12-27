@@ -4,6 +4,8 @@ Helps an on-call engineer decide what to do with a noisy incident report. It gat
 
 Everything operational is fictional: the travel company, its services, logs, tests, tickets, pages and rollbacks.
 
+Read the [design note](https://tssdhar-cell.github.io/Coyote-Triage-Agent/design-note.html) for the reasoning behind it.
+
 ## Run it
 
 Needs Python 3.11+.
