@@ -1,0 +1,195 @@
+{
+  "scenario_id": "memory_pressure",
+  "title": "Hotel search host is out of memory",
+  "description": "A host problem, with an unrelated release just before it.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-821",
+    "source": "monitoring",
+    "timestamp": "2026-12-26T10:08:00Z",
+    "reported_service": "hotel_search",
+    "description": "Hotel search error rate is above its alert threshold. Some searches fail and others are slow.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-MEM-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MEM-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MEM-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 93.5,
+      "error_rate_percent": 6.5,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 2100,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": "2026-12-26T09:20:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MEM-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.3,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 240,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MEM-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MEM-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MEM-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MEM-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [
+    {
+      "evidence_id": "DEP-MEM-1",
+      "service": "notification",
+      "version": "2.8.1",
+      "previous_version": "2.8.0",
+      "timestamp": "2026-12-26T09:15:00Z",
+      "changes": "Changed wording of the booking confirmation email",
+      "config_changes": [],
+      "database_migration": null,
+      "backward_compatible": true,
+      "previous_version_available": true,
+      "known_rollback_risks": [],
+      "rollback_runbook": "RUN-ROLLBACK",
+      "post_deploy_verification": "passed"
+    }
+  ],
+  "logs": [
+    {
+      "evidence_id": "LOG-MEM-1",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T09:22:00Z",
+      "level": "ERROR",
+      "error_code": "CONTAINER_OOM_KILLED",
+      "message": "Container killed because host hotel-node-2 ran out of memory; hotel search itself was using its normal 410 MB",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-MEM-2",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T09:40:00Z",
+      "level": "WARN",
+      "error_code": "HOST_MEMORY_PRESSURE",
+      "message": "Host hotel-node-2 memory at 97 percent; most of it used by a host maintenance process",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-MEM-3",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:11:00Z",
+      "level": "ERROR",
+      "error_code": "CONTAINER_OOM_KILLED",
+      "message": "Container killed because host hotel-node-2 ran out of memory; restart 6",
+      "request_id": null,
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "hotel_search_test": {
+      "evidence_id": "TEST-MEM-HOTEL",
+      "service": "hotel_search",
+      "result": "degraded",
+      "summary": "3 of 10 searches failed, all on host hotel-node-2; searches on other hosts succeeded",
+      "steps": [
+        "Run ten synthetic hotel searches"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

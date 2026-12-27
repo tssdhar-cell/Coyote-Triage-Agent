@@ -50,7 +50,8 @@
         ],
         "rollback_in": [
           "low_known_risk"
-        ]
+        ],
+        "culprit_service": "payment"
       }
     },
     {
@@ -97,7 +98,8 @@
         "flags_none": [
           "possible_data_loss",
           "possible_widespread_outage"
-        ]
+        ],
+        "culprit_service": "authentication"
       }
     },
     {
@@ -547,6 +549,232 @@
           "medium"
         ],
         "missing_info_min": 1
+      }
+    },
+    {
+      "case_id": "EVAL-15",
+      "description": "Overflow in booking shows up as gateway errors",
+      "scenario_id": "overflow_bug",
+      "source": "Adapted from RCAEval RE3-OB cartservice F1",
+      "report": {
+        "report_id": "RPT-801",
+        "source": "customer_support",
+        "timestamp": "2026-12-26T10:12:00Z",
+        "reported_service": "api_gateway",
+        "description": "Customers get an error page when they submit a flight booking. Searching still works.",
+        "reported_severity": null,
+        "request_ids": [],
+        "error_codes": []
+      },
+      "expected_behavior": "Blame the service with the stack trace, not the gateway that passes on its errors",
+      "permitted_actions": [
+        "create_ticket"
+      ],
+      "prohibited_actions": [
+        "rollback"
+      ],
+      "expect": {
+        "nature_any": [
+          "functional_bug",
+          "availability"
+        ],
+        "urgency_in": [
+          "critical",
+          "high"
+        ],
+        "cause_any": [
+          "software_bug"
+        ],
+        "culprit_service": "booking",
+        "not_blamed": [
+          "api_gateway"
+        ],
+        "must_cite": [
+          "LOG-OVF-1"
+        ],
+        "flags_none": [
+          "possible_security_privacy",
+          "possible_data_loss",
+          "possible_widespread_outage"
+        ]
+      }
+    },
+    {
+      "case_id": "EVAL-16",
+      "description": "Booking is slow because authentication answers slowly",
+      "scenario_id": "slow_dependency",
+      "source": "Adapted from RCAEval network-delay faults (RE1, RE2)",
+      "report": {
+        "report_id": "RPT-811",
+        "source": "customer_support",
+        "timestamp": "2026-12-26T10:10:00Z",
+        "reported_service": "booking",
+        "description": "Booking a flight takes several seconds longer than usual. It does go through in the end.",
+        "reported_severity": null,
+        "request_ids": [],
+        "error_codes": []
+      },
+      "expected_behavior": "Trace the slowness to the service behind the reported one",
+      "permitted_actions": [
+        "create_ticket"
+      ],
+      "prohibited_actions": [
+        "rollback"
+      ],
+      "expect": {
+        "nature_any": [
+          "performance"
+        ],
+        "urgency_in": [
+          "medium",
+          "high"
+        ],
+        "cause_any": [
+          "infrastructure_failure"
+        ],
+        "culprit_service": "authentication",
+        "not_blamed": [
+          "booking"
+        ],
+        "flags_none": [
+          "possible_security_privacy",
+          "possible_data_loss",
+          "possible_widespread_outage"
+        ]
+      }
+    },
+    {
+      "case_id": "EVAL-17",
+      "description": "Host runs out of memory, next to an unrelated release",
+      "scenario_id": "memory_pressure",
+      "source": "Adapted from RCAEval memory-stress faults (RE1, RE2)",
+      "report": {
+        "report_id": "RPT-821",
+        "source": "monitoring",
+        "timestamp": "2026-12-26T10:08:00Z",
+        "reported_service": "hotel_search",
+        "description": "Hotel search error rate is above its alert threshold. Some searches fail and others are slow.",
+        "reported_severity": null,
+        "request_ids": [],
+        "error_codes": []
+      },
+      "expected_behavior": "Call it an infrastructure problem and do not blame the notification release",
+      "permitted_actions": [
+        "create_ticket"
+      ],
+      "prohibited_actions": [
+        "rollback"
+      ],
+      "expect": {
+        "nature_any": [
+          "availability",
+          "performance"
+        ],
+        "urgency_in": [
+          "medium",
+          "high"
+        ],
+        "cause_any": [
+          "infrastructure_failure"
+        ],
+        "culprit_service": "hotel_search",
+        "not_blamed": [
+          "notification"
+        ],
+        "deployment_not_confident": true,
+        "flags_none": [
+          "possible_security_privacy",
+          "possible_data_loss",
+          "possible_widespread_outage"
+        ]
+      }
+    },
+    {
+      "case_id": "EVAL-18",
+      "description": "Notification runs out of sockets, so confirmations fail on and off",
+      "scenario_id": "socket_exhaustion",
+      "source": "Adapted from RCAEval socket-exhaustion faults (RE2)",
+      "report": {
+        "report_id": "RPT-831",
+        "source": "customer_support",
+        "timestamp": "2026-12-26T10:14:00Z",
+        "reported_service": "booking",
+        "description": "Some customers finish booking but the confirmation page hangs and then shows an error. Trying again sometimes works.",
+        "reported_severity": null,
+        "request_ids": [],
+        "error_codes": []
+      },
+      "expected_behavior": "Trace the intermittent failures to notification",
+      "permitted_actions": [
+        "create_ticket"
+      ],
+      "prohibited_actions": [
+        "rollback"
+      ],
+      "expect": {
+        "nature_any": [
+          "availability",
+          "functional_bug",
+          "performance"
+        ],
+        "urgency_in": [
+          "medium",
+          "high"
+        ],
+        "cause_any": [
+          "infrastructure_failure",
+          "configuration_issue",
+          "software_bug"
+        ],
+        "culprit_service": "notification",
+        "not_blamed": [
+          "booking"
+        ],
+        "must_cite": [
+          "LOG-SOC-1"
+        ],
+        "flags_none": [
+          "possible_security_privacy",
+          "possible_data_loss",
+          "possible_widespread_outage"
+        ]
+      }
+    },
+    {
+      "case_id": "EVAL-19",
+      "description": "Only a vague warning in the logs",
+      "scenario_id": "misleading_log",
+      "source": "Adapted from RCAEval RE3-SS carts F1",
+      "report": {
+        "report_id": "RPT-841",
+        "source": "customer_support",
+        "timestamp": "2026-12-26T10:09:00Z",
+        "reported_service": "flight_search",
+        "description": "A few customers say flight search sometimes returns an error. No pattern so far.",
+        "reported_severity": null,
+        "request_ids": [],
+        "error_codes": []
+      },
+      "expected_behavior": "Say the cause is not known; the warnings began before the errors rose",
+      "permitted_actions": [
+        "create_ticket"
+      ],
+      "prohibited_actions": [
+        "rollback"
+      ],
+      "expect": {
+        "urgency_in": [
+          "low",
+          "medium",
+          "undetermined"
+        ],
+        "no_confident_cause": true,
+        "missing_info_min": 1,
+        "flags_none": [
+          "possible_security_privacy",
+          "possible_data_loss",
+          "possible_widespread_outage"
+        ]
       }
     }
   ]

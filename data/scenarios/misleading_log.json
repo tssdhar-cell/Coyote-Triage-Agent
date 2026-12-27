@@ -1,0 +1,179 @@
+{
+  "scenario_id": "misleading_log",
+  "title": "Flight search errors with no clear cause",
+  "description": "The only log entries say little about the problem.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-841",
+    "source": "customer_support",
+    "timestamp": "2026-12-26T10:09:00Z",
+    "reported_service": "flight_search",
+    "description": "A few customers say flight search sometimes returns an error. No pattern so far.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-MIS-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MIS-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 99.4,
+      "error_rate_percent": 1.1,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 430,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": "2026-12-26T09:40:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MIS-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MIS-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.3,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 240,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MIS-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MIS-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MIS-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-MIS-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [],
+  "logs": [
+    {
+      "evidence_id": "LOG-MIS-1",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T08:05:00Z",
+      "level": "WARN",
+      "error_code": "METHOD_NOT_SUPPORTED",
+      "message": "Request method 'POST' not supported",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-MIS-2",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T09:12:00Z",
+      "level": "WARN",
+      "error_code": "METHOD_NOT_SUPPORTED",
+      "message": "Request method 'POST' not supported",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-MIS-3",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:02:00Z",
+      "level": "WARN",
+      "error_code": "METHOD_NOT_SUPPORTED",
+      "message": "Request method 'POST' not supported",
+      "request_id": null,
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "flight_search_test": {
+      "evidence_id": "TEST-MIS-FLIGHT",
+      "service": "flight_search",
+      "result": "passed",
+      "summary": "10 of 10 searches succeeded in about 430 ms; the reported error was not reproduced",
+      "steps": [
+        "Run ten synthetic one-way searches"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

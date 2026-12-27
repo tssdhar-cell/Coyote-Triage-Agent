@@ -72,6 +72,13 @@ flowchart LR
 | Recent deployment, but the evidence disagrees | Does not blame the release |
 | Regression with an unsafe rollback | Destructive migration blocks rollback |
 | Monitoring tools are down | Partial assessment; "unavailable" is not "healthy" |
+| A bad value breaks booking | Blames the failing service, not the gateway in front of it |
+| Booking is slow because of a dependency | Traces slowness to the service behind the reported one |
+| Hotel search host is out of memory | Infrastructure problem; unrelated release not blamed |
+| Confirmations fail on and off | Finds the service that ran out of connections |
+| Flight search errors with no clear cause | Does not turn a vague log warning into a cause |
+
+The last five are adapted from failure patterns in [RCAEval](https://github.com/phamquiluan/RCAEval) (MIT licence).
 
 ## Safety guarantees
 

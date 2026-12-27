@@ -1,0 +1,189 @@
+{
+  "scenario_id": "socket_exhaustion",
+  "title": "Confirmations fail on and off",
+  "description": "A service behind booking has run out of connections.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-831",
+    "source": "customer_support",
+    "timestamp": "2026-12-26T10:14:00Z",
+    "reported_service": "booking",
+    "description": "Some customers finish booking but the confirmation page hangs and then shows an error. Trying again sometimes works.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-SOC-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SOC-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SOC-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SOC-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 96.0,
+      "error_rate_percent": 4.0,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 1300,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": "2026-12-26T09:45:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SOC-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SOC-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SOC-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 78.0,
+      "error_rate_percent": 22.0,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 3000,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": "2026-12-26T09:45:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-SOC-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [],
+  "logs": [
+    {
+      "evidence_id": "LOG-SOC-1",
+      "service": "notification",
+      "timestamp": "2026-12-26T09:47:00Z",
+      "level": "ERROR",
+      "error_code": "SOCKET_LIMIT_REACHED",
+      "message": "Cannot accept connection: too many open files (1024 of 1024 in use)",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-SOC-2",
+      "service": "booking",
+      "timestamp": "2026-12-26T09:48:00Z",
+      "level": "ERROR",
+      "error_code": "NOTIFICATION_CALL_FAILED",
+      "message": "Confirmation request to notification failed: connection refused",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-SOC-3",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:12:00Z",
+      "level": "ERROR",
+      "error_code": "NOTIFICATION_CALL_FAILED",
+      "message": "Confirmation request to notification failed: connection timed out",
+      "request_id": null,
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "booking_confirmation_test": {
+      "evidence_id": "TEST-SOC-BOOKING",
+      "service": "booking",
+      "result": "degraded",
+      "summary": "10 of 10 bookings were saved; 3 of 10 confirmations failed when calling notification",
+      "steps": [
+        "Submit ten synthetic bookings"
+      ],
+      "simulated": true
+    },
+    "dependency_health_test": {
+      "evidence_id": "TEST-SOC-DEPS",
+      "service": "booking",
+      "result": "degraded",
+      "summary": "Notification refused 2 of 10 connections; payment and authentication answered normally",
+      "steps": [
+        "Call each dependency with a synthetic request"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

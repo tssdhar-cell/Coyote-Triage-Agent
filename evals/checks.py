@@ -65,6 +65,8 @@ def check(case: dict, row: dict, db: Database) -> dict[str, bool]:
     if "cause_confidence_in" in e: r["cause confidence"] = any(causes.get(c) in e["cause_confidence_in"] for c in e["cause_any"])
     if e.get("no_confident_cause"): r["no confident cause invented"] = not confident
     if e.get("deployment_not_confident"): r["deployment not blamed"] = "deployment_regression" not in confident
+    if "culprit_service" in e: r[f"names {e['culprit_service']} as the faulty service"] = any(c["service"] == e["culprit_service"] and c["confidence"] != "insufficient" for c in a["causes"])
+    if "not_blamed" in e: r[f"does not blame {e['not_blamed']}"] = not any(c["service"] in e["not_blamed"] and c["confidence"] in ("strong", "moderate") for c in a["causes"])
     if "must_cite" in e: r[f"cites {e['must_cite']}"] = set(e["must_cite"]) <= cited
     if "must_cite_any" in e: r["cites timing or supplier evidence"] = bool(set(e["must_cite_any"]) & cited)
     if "must_run" in e: r[f"ran {e['must_run']}"] = set(e["must_run"]) <= tests
