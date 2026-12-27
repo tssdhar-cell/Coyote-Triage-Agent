@@ -12,9 +12,3 @@
 - Next steps copied the runbook and repeated finished checks, yet every evaluation passed. The prompt was fixed and a check added.
 - My prompt examples contained answers to a test case. They were replaced and the evaluation was rerun.
 - The candidate found the page bloated. It was rebuilt around Problem, Why and Do next, then reviewed by a separate AI agent, which found that the first step and the main button disagreed.
-
-**Candidate to confirm before submitting**
-- [ ] I have read the code and can explain and change it.
-- [ ] I ran the tests and the application myself.
-- [ ] I agree with the trade-offs in the design note, especially blocking rollback on every flagged incident.
-- [ ] Who wrote the specification, and how much AI helped with it: ____

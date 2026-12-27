@@ -8,14 +8,13 @@ All data is synthetic. Raw results are in [evals/results/](https://github.com/ts
 
 ## Live runs
 
-Runs A to D use the original 14 cases with real models. A case passes only if every check in it passes. Each run tested the code as it was at that time.
+Runs A to C use the original 14 cases with real models. A case passes only if every check in it passes. Each run tested the code as it was at that time.
 
 | Run | Model | Cases passed | Checks passed | Notes |
 |---|---|---|---|---|
 | A | Gemini 3.5 Flash-Lite | 14 of 14 | 195 of 195 | Before the page and wording were simplified. The prompt still contained examples taken from the payment case, so this result is flattering. |
 | B | Gemini 3.5 Flash-Lite | 2 of 14 | 164 of 195 | Daily free quotas ran out on both providers. Shows failure behaviour, not quality. |
 | C | Gemini 3.1 Flash-Lite | 6 of 14 | 177 of 195 | After the simplification. Six cases timed out with no fallback left; two failed on a false outage flag. |
-| D | Gemini 3.1 Flash-Lite | In progress | | After fixing the problems found in run C. |
 
 **The current code has not yet had a complete live run of all 19 cases on the default model, Gemini 3.5 Flash-Lite.** Seven cases have been run; see below.
 
