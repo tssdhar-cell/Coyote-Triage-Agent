@@ -1,0 +1,191 @@
+{
+  "scenario_id": "slow_dependency",
+  "title": "Booking is slow because of a dependency",
+  "description": "Booking looks slow, but it is waiting on another service.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-811",
+    "source": "customer_support",
+    "timestamp": "2026-12-26T10:10:00Z",
+    "reported_service": "booking",
+    "description": "Booking a flight takes several seconds longer than usual. It does go through in the end.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-DLY-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.2,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 90,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DLY-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DLY-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DLY-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 99.7,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 2200,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": "2026-12-26T09:30:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DLY-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DLY-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 99.9,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 1950,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": "2026-12-26T09:30:00Z",
+      "affected_segments": [
+        "booking token checks"
+      ]
+    },
+    {
+      "evidence_id": "HEALTH-DLY-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-DLY-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [],
+  "logs": [
+    {
+      "evidence_id": "LOG-DLY-1",
+      "service": "booking",
+      "timestamp": "2026-12-26T09:41:00Z",
+      "level": "WARN",
+      "error_code": "SLOW_REQUEST",
+      "message": "Booking request took 2180 ms; 1940 ms spent waiting for the authentication token check",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-DLY-2",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:05:00Z",
+      "level": "WARN",
+      "error_code": "SLOW_REQUEST",
+      "message": "Booking request took 2210 ms; 1960 ms spent waiting for the authentication token check",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-DLY-3",
+      "service": "authentication",
+      "timestamp": "2026-12-26T09:35:00Z",
+      "level": "WARN",
+      "error_code": "NETWORK_DELAY",
+      "message": "Network delay of 1900 ms on the authentication host that serves booking token checks; token check itself took 12 ms; other hosts normal",
+      "request_id": null,
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "booking_confirmation_test": {
+      "evidence_id": "TEST-DLY-BOOKING",
+      "service": "booking",
+      "result": "degraded",
+      "summary": "Booking succeeded in 2200 ms; 1950 ms spent waiting for authentication",
+      "steps": [
+        "Submit a synthetic booking"
+      ],
+      "simulated": true
+    },
+    "dependency_health_test": {
+      "evidence_id": "TEST-DLY-DEPS",
+      "service": "booking",
+      "result": "degraded",
+      "summary": "Authentication answered in 1950 ms; payment and notification answered normally",
+      "steps": [
+        "Call each dependency with a synthetic request"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}

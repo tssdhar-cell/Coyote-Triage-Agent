@@ -17,7 +17,7 @@
 
 **Safety.** The model only returns text and tool requests; it has no route to an action. Risk flags are the union of rules, evidence and model, so a model mistake can only make the tool more cautious. The exception is a model-only outage flag, which is checked against measured service health. The backend builds action parameters, and an approval is bound to their hash, works once and expires. A database constraint stops double execution.
 
-**Evaluation.** Deterministic tests use a scripted model that misbehaves on purpose, which proves safety does not depend on model quality. A separate live run over 14 cases measures model quality, with assertions first and a second model family as a judge of citation support.
+**Evaluation.** Deterministic tests use a scripted model that misbehaves on purpose, which proves safety does not depend on model quality. A separate live run over the evaluation cases measures model quality, with assertions first and a second model family as a judge of citation support.
 
 **Trade-offs**
 - *Rollback is blocked for every flagged incident*, even when it might be the right fix, such as a leaky release. I chose the strict reading of the brief; the incident owner can still roll back outside the tool.

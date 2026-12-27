@@ -1,0 +1,189 @@
+{
+  "scenario_id": "overflow_bug",
+  "title": "A bad value breaks booking",
+  "description": "The gateway shows errors, but a service behind it is failing.",
+  "now": "2026-12-26T10:30:00Z",
+  "demo_report": {
+    "report_id": "RPT-801",
+    "source": "customer_support",
+    "timestamp": "2026-12-26T10:12:00Z",
+    "reported_service": "api_gateway",
+    "description": "Customers get an error page when they submit a flight booking. Searching still works.",
+    "reported_severity": null,
+    "request_ids": [],
+    "error_codes": []
+  },
+  "related_reports": [],
+  "active_incidents": [],
+  "service_health": [
+    {
+      "evidence_id": "HEALTH-OVF-API_GATEWAY",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 99.1,
+      "error_rate_percent": 2.4,
+      "baseline_error_rate_percent": 0.2,
+      "p95_latency_ms": 130,
+      "baseline_p95_latency_ms": 90,
+      "requests_per_minute": 12000,
+      "degraded_since": "2026-12-26T09:50:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OVF-FLIGHT_SEARCH",
+      "service": "flight_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 420,
+      "baseline_p95_latency_ms": 420,
+      "requests_per_minute": 5200,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OVF-HOTEL_SEARCH",
+      "service": "hotel_search",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.4,
+      "baseline_error_rate_percent": 0.4,
+      "p95_latency_ms": 390,
+      "baseline_p95_latency_ms": 390,
+      "requests_per_minute": 3100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OVF-BOOKING",
+      "service": "booking",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "degraded",
+      "availability_percent": 82.0,
+      "error_rate_percent": 18.0,
+      "baseline_error_rate_percent": 0.3,
+      "p95_latency_ms": 260,
+      "baseline_p95_latency_ms": 240,
+      "requests_per_minute": 1400,
+      "degraded_since": "2026-12-26T09:50:00Z",
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OVF-PAYMENT",
+      "service": "payment",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 310,
+      "baseline_p95_latency_ms": 310,
+      "requests_per_minute": 900,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OVF-AUTHENTICATION",
+      "service": "authentication",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.1,
+      "baseline_error_rate_percent": 0.1,
+      "p95_latency_ms": 60,
+      "baseline_p95_latency_ms": 60,
+      "requests_per_minute": 4100,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OVF-NOTIFICATION",
+      "service": "notification",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.6,
+      "baseline_error_rate_percent": 0.6,
+      "p95_latency_ms": 150,
+      "baseline_p95_latency_ms": 150,
+      "requests_per_minute": 800,
+      "degraded_since": null,
+      "affected_segments": []
+    },
+    {
+      "evidence_id": "HEALTH-OVF-INTERNAL_REPORTING",
+      "service": "internal_reporting",
+      "timestamp": "2026-12-26T10:28:00Z",
+      "status": "healthy",
+      "availability_percent": 99.95,
+      "error_rate_percent": 0.5,
+      "baseline_error_rate_percent": 0.5,
+      "p95_latency_ms": 800,
+      "baseline_p95_latency_ms": 800,
+      "requests_per_minute": 20,
+      "degraded_since": null,
+      "affected_segments": []
+    }
+  ],
+  "deployments": [],
+  "logs": [
+    {
+      "evidence_id": "LOG-OVF-1",
+      "service": "booking",
+      "timestamp": "2026-12-26T09:52:00Z",
+      "level": "ERROR",
+      "error_code": "INTEGER_OVERFLOW",
+      "message": "OverflowException: Value was either too large or too small for an Int32.\n   at System.Int32.Parse(String s)\n   at Booking.Pricing.FareTotal.Parse(String amount) in FareTotal.cs:line 54",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-OVF-2",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T09:52:00Z",
+      "level": "ERROR",
+      "error_code": "UPSTREAM_ERROR",
+      "message": "POST /bookings returned 500 from upstream booking",
+      "request_id": null,
+      "customer_segment": null
+    },
+    {
+      "evidence_id": "LOG-OVF-3",
+      "service": "api_gateway",
+      "timestamp": "2026-12-26T10:15:00Z",
+      "level": "ERROR",
+      "error_code": "UPSTREAM_ERROR",
+      "message": "POST /bookings returned 500 from upstream booking",
+      "request_id": null,
+      "customer_segment": null
+    }
+  ],
+  "diagnostics": {
+    "booking_confirmation_test": {
+      "evidence_id": "TEST-OVF-BOOKING",
+      "service": "booking",
+      "result": "failed",
+      "summary": "Booking with a fare total of 3,000,000,000 failed with INTEGER_OVERFLOW; the same booking with a total of 500 succeeded",
+      "steps": [
+        "Submit synthetic bookings with a small and a very large fare total"
+      ],
+      "simulated": true
+    },
+    "dependency_health_test": {
+      "evidence_id": "TEST-OVF-DEPS",
+      "service": "api_gateway",
+      "result": "degraded",
+      "summary": "Gateway is reachable; booking returns errors; flight search, hotel search and authentication respond normally",
+      "steps": [
+        "Call each dependency with a synthetic request"
+      ],
+      "simulated": true
+    }
+  },
+  "post_rollback": {},
+  "unavailable_tools": []
+}
